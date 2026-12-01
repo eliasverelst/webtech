@@ -1,9 +1,125 @@
 /* stijl.css - labo 7, kaaien (reset.css is linked before this file) */
-
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-normal.woff2");
+}
 
 
 /* === tokens === */
 :root {
+    --opp: hsl(200 30% 97%);
+    --inkt: hsl(205 40% 12%);
+    --gedempt: hsl(205 12% 40%);
+    --accent: hsl(200 70% 32%);
+    --lijn: hsl(200 20% 82%);
+    --donkerevlak: rgb(0 0 0 / 0.55);
+    --kop: "Fraunces";
 
+    --text-s: .8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl:  1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+    --space-xs: .25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
 }
 
+body{
+    min-height: 100svh;
+    background-color: var(--opp);
+    color: var(--inkt);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    line-height: 1.5;
+    h1,h2{font-family: var(--kop);}
+    header{
+        background-image: url("../afbeeldingen/kaaien.jpg");
+        background-size: cover; /* fill the box, crop the rest */
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 70svh;
+        align-content: flex-end;
+        .paneel{
+            margin: clamp(1rem, 5vw, 4rem);
+            max-width: 36rem;
+            padding: var(--space-l);
+            color: white;
+            background-color: var(--donkerevlak);
+            .bovenkop{
+                font-size: var(--text-s);
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                margin-bottom: var(--space-s);
+            }
+            h1{
+                font-size: clamp(2rem, 4vw+1rem, 3.5rem);
+                font-weight: bold;
+                line-height: 1.1;
+                margin-bottom: var(--space-m);
+            }
+            .lead{
+                font-size: var(--text-l);
+                margin-bottom: var(--space-l);
+            }
+            .knop{
+                background-color: var(--accent);
+                color: white;
+                font-weight: bold;
+                padding: var(--space-s) var(--space-l);
+                text-decoration: none;
+            }
+            .knop:hover,.knop:focus{background-color: white;color: var(--accent);}
+
+        }
+        
+
+    }
+    main{
+        max-width: 64rem;
+        padding-inline: var(--space-m);
+        margin: var(--space-xl) auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+        gap: var(--space-l);
+        h2{
+            font-size: var(--text-xl);
+            color: var(--accent);
+            margin-bottom: var(--space-s);
+        }
+        p{
+            max-width: 65ch;
+            margin-bottom: var(--space-m);
+        }
+        .praktisch{
+            border: 1px solid var(--lijn);
+            padding: var(--text-m);
+            margin-bottom: var(--text-xl);
+            min-height: 18rem;
+            background-image: url("../afbeeldingen/kompas.png");
+            background-size:8rem;
+            background-repeat: no-repeat;
+            background-position: right 1rem bottom 1rem;
+            li{margin-bottom: var(--space-xs);}
+            li:nth-last-child{margin:0;}
+        }
+    }
+    footer{
+        border: 1px solid red;
+        background-image: url("../afbeeldingen/golfjes.png");
+        background-size:auto; 
+        background-repeat:repeat;
+        border-top: 1px solid var(--lijn);
+        padding: var(--space-xl) 0;
+        text-align: center;
+        color: var(--gedempt);
+        font-size: var(--text-s);
+        p{
+            background-color: var(--opp);
+            padding: var(--space-s) var(--space-m);
+        }
+    }
+}
