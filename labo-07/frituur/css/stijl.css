@@ -2,16 +2,12 @@
 
 /* === tokens: five colour roles in hsl (7.7) === */
 :root {
-    --opp-light: hsl(45 60% 96%);
-    --opp-dark: hsl(25 15% 10%);
-    --ink-light: hsl(25 30% 12%);
-    --ink-dark: hsl(40 30% 92%);
-    --gedempt-light: hsl(25 10% 40%);
-    --gedempt-dark: hsl(30 10% 70%);
-    --accent-light: hsl(22 85% 40%);
-    --accent-dark: hsl(32 90% 62%);
-    --lijn-light: hsl(40 25% 80%);
-    --lijn-dark: hsl(25 10% 28%);
+    color-scheme: light dark;
+    --opp: hsl(45 60% 96%);
+    --ink: hsl(25 30% 12%);
+    --gedempt: hsl(25 10% 40%);
+    --accent: hsl(22 85% 40%);
+    --lijn: hsl(40 25% 80%);
 
     --text-s: .8rem;
     --text-m: 1rem;
@@ -30,11 +26,88 @@
 body{
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     line-height: 1.5;
-    h2{font-family: Georgia, 'Times New Roman', Times, serif;}
+    background-color: var(--opp);
+    color: var(--ink);
+    display:grid;
+    gap:0;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100svh;
+    h2,.naam{font-family: Georgia, 'Times New Roman', Times, serif;}
     header{
         width:fit-content;
         margin: var(--space-xl) auto var(--space-l);
-        border:.1rem solid red;
+        .naam{
+            font-size: var(--text-xxl);
+            color: var(--accent);
+            line-height: 1.1;
+        }
+        .slogan{margin-top: var(--space-xs);color:var(--gedempt);}
+    }
+    main{
+        max-width: 56rem;
+        margin: 0 auto var(--space-l);
+        padding: 0 var(--space-m);
+        display: grid;
+        gap: var(--space-l);
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        h2{
+                font-size: var(--text-l);
+                line-height: 1.2;
+                border-bottom: 2px solid var(--accent);
+                padding: var(--space-xs);
+                margin-bottom: var(--space-s);
+            }
+        section{
+            .menu{
+                padding:0;
+                li{
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                    margin: var(--space-s) 0;
+                    border-bottom: 1px dotted var(--lijn);
+                    .prijs{font-weight: bold;color: var(--accent);}
+                    .label{
+                        background-color: var(--accent);
+                        color: var(--opp);
+                        font-size: var(--text-s);
+                        font-weight: bold;
+                        font-style: normal;
+                        text-transform: uppercase;
+                        letter-spacing: 0.08em;
+                        padding: 0 var(--space-s);
+                        margin-left:var(--space-s);
+                        border-radius: var(--space-xs);
+
+                    }
+                }
+            }
+        }
+        .info{
+            grid-column: 1/-1;
+            border: 1px solid var(--lijn);
+            border-radius: var(--space-s);
+            padding: var(--space-m);
+            p{max-width: 65ch;}
+            .gedempt{color: var(--gedempt);font-size: var(--text-s);}
+
+        }
+    }
+    footer{
+        border-top: 1px solid var(--lijn);
+        p{margin: var(--space-l) auto;width: fit-content;}
+        padding: 0 var(--space-m);
+        color: var(--gedempt);
+        font-size: var(--text-s);
     }
 }
 /* === dark mode: tokens only (7.9) === */
+@media (prefers-color-scheme: dark){
+    :root{
+        --opp: hsl(25 15% 10%);
+        --ink: hsl(40 30% 92%);
+        --gedempt: hsl(30 10% 70%);
+        --accent: hsl(32 90% 62%);
+        --lijn: hsl(25 10% 28%); 
+    }
+}
