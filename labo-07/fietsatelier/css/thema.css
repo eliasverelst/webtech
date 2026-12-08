@@ -1,3 +1,37 @@
 /* thema.css - labo 7, fietsatelier: look B
    Leave this file empty for screenshot A.
-   For screenshot B: only @font-face rules and one :root block with the tokens of look B. */
+   For screenshot B: only @font-face rules and one :root block with the tokens of look B. 
+   @font-face {
+      font-family: Fraunces;
+      src: url("../fonts/fraunces-latin-wght-normal.woff2");
+   }
+   @font-face {
+      font-family: Atkinson Hyperlegible;
+      src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2");
+   }
+   @font-face {
+      font-family: Atkinson Hyperlegible;
+      src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2");
+   }
+:root {
+    --opp: hsl(195 40% 95%);
+    --inkt: hsl(200 50% 12%);
+    --gedempt: hsl(200 15% 38%);
+    --accent: hsl(350 75% 40%);
+    --lijn: hsl(195 20% 78%);
+    --font-kop: "Fraunces";
+    --font-tekst: "Atkinson Hyperlegible";
+    --hoek: 1rem;
+
+    --text-s: .8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl:  1.563rem;
+    --text-xxl: 1.953rem;
+    --space-xs: .25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+}
+    */

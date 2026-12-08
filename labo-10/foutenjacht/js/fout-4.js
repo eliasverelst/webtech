@@ -3,7 +3,7 @@
 
 let toestand = "dicht";
 
-if (toestand = "open") {
+if (toestand === "open") {
   console.log("Open");
 } else {
   console.log("Gesloten");

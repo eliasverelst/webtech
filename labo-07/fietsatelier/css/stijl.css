@@ -2,9 +2,162 @@
 
 /* === tokens for look A: colours, fonts, radius, type scale, spacing scale === */
 :root {
+    --opp: hsl(40 30% 96%);
+    --inkt: hsl(220 20% 15%);
+    --gedempt: hsl(220 10% 42%);
+    --accent: hsl(160 50% 30%);
+    --lijn: hsl(40 15% 82%);
+    --font-kop: Georgia;
+    --font-tekst: Verdana;
+    --hoek: 0;
 
+    --text-s: .8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --space-xs: .25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
 }
 
-/* === base === */
+body {
+    font-size: var(--text-m);
+    font-family: var(--font-tekst);
+    line-height: 1.5;
+    background-color: var(--opp);
+    color: var(--inkt);
 
-/* === header, intro, cards, footer: every colour via var(), nothing hard-coded === */
+    header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        .naam {
+            font-family: var(--font-kop);
+            font-size: var(--text-l);
+            font-weight: bold;
+        }
+
+        border-bottom: 1px solid var(--lijn);
+        padding: var(--space-m) var(--space-l);
+
+        ul {
+            display: flex;
+            flex-direction: row;
+            gap: var(--space-m);
+            list-style: none;
+
+            a {
+                color: var(--inkt);
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            a:hover,
+            a:focus {
+                color: var(--accent);
+                border-bottom: 2px solid var(--accent);
+            }
+        }
+    }
+
+    main {
+        .intro {
+            max-width: 44rem;
+            padding: var(--space-xl) var(--space-l);
+
+            .bovenkop {
+                font-size: var(--text-s);
+                color: var(--accent);
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: .1em;
+                margin-bottom: var(--space-s);
+            }
+
+            h1 {
+                font-family: var(--font-kop);
+                font-size: var(--text-xxl);
+                font-weight: bold;
+                line-height: 1.1;
+                margin-bottom: var(--space-m);
+            }
+
+            .lead {
+                font-size: var(--text-l);
+                color: var(--gedempt);
+                margin-bottom: var(--space-l);
+            }
+
+            .knop {
+                background-color: var(--accent);
+                color: var(--opp);
+                font-weight: bold;
+                padding: var(--space-s) var(--space-l);
+                display: inline-block;
+                border: 2px solid var(--accent);
+                border-radius: var(--hoek);
+                text-decoration: none;
+            }
+
+            .knop:hover,
+            .knop:focus {
+                background-color: var(--opp);
+                color: var(--accent);
+            }
+        }
+
+        .diensten {
+            margin: 0 var(--space-l) var(--space-xl);
+
+            h2 {
+                font-size: var(--text-xl);
+                margin-bottom: var(--space-m);
+            }
+
+            .kaarten {
+                padding: 0;
+
+                p {
+                    color: var(--gedempt);
+                }
+
+                list-style: none;
+                margin-inline: 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+                gap: var(--space-m);
+
+                .kaart {
+                    display: flex;
+                    flex-direction: column;
+                    border: 1px solid var(--lijn);
+                    border-radius: var(--hoek);
+                    padding: var(--space-m);
+
+                    .prijs {
+                        font-weight: bold;
+                        color: var(--accent);
+                        margin-top: auto;
+                    }
+                }
+
+                h3 {
+                    font-family: var(--font-kop);
+                    font-size: var(--text-l);
+                    margin-bottom: var(--space-s);
+                }
+            }
+        }
+    }
+    footer{
+        border-top: 1px solid var(--lijn);
+        padding: var(--space-m) var(--space-l);
+        color: var(--gedempt);
+        font-size: var(--text-s);
+    }
+}

@@ -3,6 +3,7 @@
 
 function berekenBtw(bedrag) {
   const btw = bedrag * 0.21;
+  return btw;
 }
 
 console.log(`De btw is ${berekenBtw(100)} euro`);

@@ -3,6 +3,6 @@
 
 const dagen = ["maandag", "woensdag", "vrijdag"];
 
-for (let i = 0; i <= dagen.length; i++) {
+for (let i = 0; i < dagen.length; i++) {
   console.log(dagen[i]);
 }
