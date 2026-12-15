@@ -40,6 +40,9 @@ body{
     background-color: var(--opp);
     color: var(--inkt);
     font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     header{
         display: flex;
         flex-direction: row;
@@ -73,18 +76,16 @@ body{
                     background-color: var(--accent);
                     transform: scaleX(0);
                     transform-origin: left;
-                    transition: transform var(--duur) var(--curve);
+                    transition: var(--duur) var(--curve);
                 }
                 a:hover, a:focus{color: var(--accent);}
                 a:hover::after, a:focus::after{transform: scaleX(1);}
             }
-            
         }
     }
     main{
         max-width: 80rem;
-        margin: 0 auto;
-        padding: var(--space-xl) var(--space-l);
+        margin: var(--space-xl) var(--space-l);
         h2{
             font-size: var(--text-xl);
             font-weight: 700;
@@ -99,8 +100,36 @@ body{
             background-color: var(--accent);
             margin-top: var(--space-s);
         }
+        .kaarten{
+            display: grid;
+            gap: var(--space-l);
+            grid-template-columns: repeat(auto-fit, minmax(15rem,1fr));
+            .kaart{
+                list-style: none;
+                background-color: white;
+                border: 1px solid var(--lijn);
+                border-radius: var(--corner);
+                padding: var(--space-m);
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-s);
+                .datum{
+                    font-size: var(--text-s);
+                    color: var(--accent);
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                }
+                h3{
+                    font-size: var(--text-l);
+                    line-height: 1.3;
+                    color: var(--gedempt);
+                }
+            }
+        }
 
     }
+    footer{margin-top: auto;}
 }
 
 @media (hover: hover) {
