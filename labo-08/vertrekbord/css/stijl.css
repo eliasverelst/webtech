@@ -2,15 +2,127 @@
 
 /* === tokens: a dark board === */
 :root {
+    --opp: hsl(210 30% 10%);
+    --inkt: hsl(45 30% 92%);
+    --gedempt: hsl(210 10% 65%);
+    --accent: hsl(45 95% 55%);
+    --lijn: hsl(210 15% 25%);
+    --duur: 200ms;
+    --curve: ease-out;
+    --text-s: .8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl:  1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+    --space-xs: .25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+}
+body{
+    font-family: "Atkinson Hyperlegible";
+    background-color: var(--opp);
+    color: var(--inkt);
+    min-height: 100svh;
+    padding: var(--space-l);
+    display: flex;
+    flex-direction: column;
+    header{
+        .naam{
+            font-size: var(--text-s);
+            color: var(--gedempt);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+        h1{
+            font-size: var(--text-xxl);
+            font-weight: bold;
+            line-height: 1.1;
+            margin: var(--space-s) 0;
+        }
+        .live{
+            font-size: var(--text-s);
+            color: var(--accent);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+        .live::before {
+            content: "";
+            display: inline-block;
+            width: 0.6em;
+            height: 0.6em;
+            margin-right: var(--space-xs);
+            border-radius: 50%;
+            background-color: var(--accent);
+            animation: pulseren 1.5s ease-in-out infinite;
+        }
+    }
+    main{
+        .vertrekken{
+            margin-top: var(--space-l);
+            .vertrek{
+                display: grid;
+                grid-template-columns: 6rem 1fr auto;
+                gap: var(--space-m);
+                margin: var(--space-m) 0;
+                border-bottom: 1px solid var(--lijn);
+                .tijd{font-size: var(--text-xl);font-weight: bold;}
+                .naar{font-size: var(--text-l);}
+                .status{font-size: var(--text-s);color: var(--gedempt);}
+                .laden::before{
+                    content: "";
+                    display: inline-block;
+                    width: 1em;
+                    height: 1em;
+                    margin-right: var(--space-xs);
+                    border-radius: 50%;
+                    border: 3px solid var(--lijn);
+                    border-top-color: var(--accent);
+                    animation: draaien 1s linear infinite;
+                }
+            } 
+            .vertrokken{
+                opacity: .45;
+            }
+            .nieuw{
+                .status{
+                color: var(--accent);
+                font-weight: bold;
+                }
+                animation: binnenkomen 300ms var(--curve) 1 both;
+            }
+        }
+    }
 
+    footer{
+        margin-top: auto;
+        padding-top: var(--space-l);
+        color: var(--gedempt);
+        font-size: var(--text-s);
+    }
 }
 
-/* === base: header, list, footer at the bottom (4.7) === */
+@keyframes pulseren {
+    0%, 100% {opacity: 1;}
+    50% {opacity: 0.4;}
+}
 
-/* === the live dot: a pseudo-element that pulses (8.4, 8.6) === */
-
-/* === the departures === */
-
-/* === the loading ring and the extra departure (8.4) === */
+@keyframes draaien {
+    to { transform: rotate(360deg); }
+}
+@keyframes binnenkomen {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 /* === reduced motion (8.5) === */
